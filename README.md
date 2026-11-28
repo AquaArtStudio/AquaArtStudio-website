@@ -8,5 +8,4 @@ Simple static website for Aqua Art Studio (Sydney), in English and Simplified Ch
 - Styles: `assets/css/site.css` (colours and fonts follow the earlier Wix design).
 - Photos are currently loaded from the Wix site's image store. Replace them with
   files in `assets/img/` when the real photos are ready.
-- Pages carry `noindex` while in preview. Remove it, and add a `CNAME` file with
-  `aquaartstudio.com`, when the site goes live.
+- Live at https://aquaartstudio.com (custom domain set by the `CNAME` file).

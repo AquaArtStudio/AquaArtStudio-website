@@ -18,7 +18,7 @@ I = {
     "ceramics": img("e3cd409c7bfa4a09acf4ace0c7afcce8~mv2.jpg"),
     "forest": img("749a3fd7fab94995841371fc9b13bdf4~mv2.jpg"),
 }
-EMAIL = "hello@aquaartstudio.com"
+EMAIL = "admin@aquaartstudio.com"
 AACA_URL = "https://australian-asian-cultural-association.github.io/AACA-Website/"
 PAGES = ["index", "about", "programs", "partners", "aaca"]
 
@@ -168,18 +168,22 @@ def body_about(L, t):
             p1="Aqua Art Studio brings Sydney's Chinese cultural community together through art, craft, music, and shared experience.",
             p2="We are a Chinese cultural community group based in Sydney, Australia. Through weekly art lessons, special craft events, family camps, and partnerships with artists across Australia and China, we create spaces where people of all ages can connect, create, and celebrate Chinese culture.",
             p3="Whether you're picking up a brush for the first time or discovering a lifelong passion, there is a place for you here.",
-            th="Our Teacher", tn="[Teacher name]",
-            tp="With over 25 years of experience in traditional Chinese ink painting and contemporary calligraphy, our teacher brings a unique perspective to the studio, bridging ancient heritage and modern expression through weekly workshops and art therapy sessions.",
-            tags=["Ink Painting", "Calligraphy", "Art Therapy"])
+            th="Our Teachers", tp="Experienced teachers and craft masters guide every class.",
+            team=[("Embroidery Adviser", "Master Fang Yang (Candy)"),
+                  ("Embroidery Basics", "Diana Hu"),
+                  ("Calligraphy", "Mr Wang Yiming"),
+                  ("Needlework: Knitting and Fabric Craft", "Diana Hu")])
     else:
         s = dict(h="我们的故事",
             p1="Aqua Art Studio 通过绘画、手工、音乐和共同的体验，把悉尼的华人文化社区联系在一起。",
             p2="我们是位于澳大利亚悉尼的华人文化社区团体。通过每周美术课、手工活动、家庭营，以及与澳大利亚和中国艺术家的合作，我们为各个年龄的人提供一个交流、创作、共同感受中华文化的地方。",
             p3="无论您是第一次拿起毛笔，还是想发展一生的爱好，这里都有您的位置。",
-            th="我们的老师", tn="【老师姓名】",
-            tp="老师在中国传统水墨画和当代书法方面有超过 25 年的经验，通过每周的工作坊和艺术疗愈活动，把古老的传统与现代的表达结合在一起。",
-            tags=["水墨画", "书法", "艺术疗愈"])
-    tags = "".join(f"<span>{x}</span>" for x in s["tags"])
+            th="我们的老师", tp="每一堂课都由经验丰富的老师和手艺大师指导。",
+            team=[("刺绣顾问", "Fang Yang（Candy）大师"),
+                  ("刺绣基础", "Diana Hu 老师"),
+                  ("书法", "王一明先生"),
+                  ("女红：编织和布艺", "Diana Hu 老师")])
+    team = "\n".join(f'      <div><small>{r}</small><h3>{n}</h3></div>' for r, n in s["team"])
     return f"""
 <section class="page-hero">
   <div class="wrap">
@@ -194,13 +198,10 @@ def body_about(L, t):
   </div>
 </section>
 <section>
-  <div class="wrap person">
-    <img src="{I['teacher']}" alt="" loading="lazy">
-    <div class="stack">
-      <p class="eyebrow">{s['th']}</p>
-      <h2>{s['tn']}</h2>
-      <p>{s['tp']}</p>
-      <div class="tags">{tags}</div>
+  <div class="wrap">
+    <div class="section-head"><h2>{s['th']}</h2><p>{s['tp']}</p></div>
+    <div class="list team">
+{team}
     </div>
   </div>
 </section>""" + contact(t)
@@ -255,13 +256,13 @@ def body_partners(L, t):
         h, p = "Our Partners", "We work with artists in China and Australia who share our love of traditional Chinese art and craft."
         items = [
             ("landscape", "Wuhu Painters: Traditional Chinese Painting", ["We are honoured to partner with a group of skilled painters in Wuhu, Anhui Province, China, a city with a deep cultural heritage and a living tradition of Chinese painting. They work in classical styles, using ink and mineral pigments to paint landscapes, flowers, birds and figures with great depth and delicacy.", "Their work connects our Sydney community directly to the roots of Chinese visual art, and their paintings feature in our programs and events throughout the year."], "Original works can be viewed at selected events."),
-            ("embroidery", "Jervis Bay Embroidery Studio", ["We are delighted to partner with Candy, an award-winning embroidery master at Jervis Bay Embroidery Studio in Jervis Bay, NSW. Candy works in two remarkable crafts: traditional Chinese embroidery, a meticulous art of silk thread and intricate pattern, and wool painting, which brings scenes and portraits to life with layered fibre.", "Her pieces have earned national recognition, and her work with Aqua Art Studio brings a rare and beautiful craft directly to our community."], "Embroidery and wool painting commissions available."),
+            ("embroidery", "Jervis Bay Embroidery Studio", ["We are delighted to partner with Fang Yang (Candy), an award-winning embroidery master at Jervis Bay Embroidery Studio in Jervis Bay, NSW. She works in two remarkable crafts: traditional Chinese embroidery, a meticulous art of silk thread and intricate pattern, and wool painting, which brings scenes and portraits to life with layered fibre.", "Her pieces have earned national recognition, and her work with Aqua Art Studio brings a rare and beautiful craft directly to our community."], "Embroidery and wool painting commissions available."),
         ]
     else:
         h, p = "合作伙伴", "我们与中国和澳大利亚的艺术家合作，大家都热爱中国传统艺术和手工。"
         items = [
             ("landscape", "芜湖画家：中国传统绘画", ["我们很荣幸与安徽芜湖的一批优秀画家合作。芜湖文化底蕴深厚，中国画传统源远流长。这些画家以古典风格创作，用水墨和矿物颜料描绘山水、花鸟和人物，意境深远，笔触细腻。", "他们的作品把悉尼社区与中国绘画的根源直接联系起来，并在我们全年的课程和活动中展出。"], "部分活动现场可观赏原作。"),
-            ("embroidery", "Jervis Bay 刺绣工作室", ["我们很高兴与 Candy 合作。她是新州 Jervis Bay 刺绣工作室的获奖刺绣大师，擅长两种独特的技艺：一是中国传统刺绣，用丝线绣出精细的图案；二是羊毛画，用层层叠加的羊毛表现风景和人物。", "她的作品获得过全国性的认可。通过与 Aqua Art Studio 的合作，这门珍贵而美丽的手艺走进了我们的社区。"], "可定制刺绣和羊毛画作品。"),
+            ("embroidery", "Jervis Bay 刺绣工作室", ["我们很高兴与 Fang Yang（Candy）大师合作。她是新州 Jervis Bay 刺绣工作室的获奖刺绣大师，擅长两种独特的技艺：一是中国传统刺绣，用丝线绣出精细的图案；二是羊毛画，用层层叠加的羊毛表现风景和人物。", "她的作品获得过全国性的认可。通过与 Aqua Art Studio 的合作，这门珍贵而美丽的手艺走进了我们的社区。"], "可定制刺绣和羊毛画作品。"),
         ]
     return f"""
 <section class="page-hero">
@@ -330,7 +331,6 @@ def page(L, name):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{html.escape(t['tagline'])}">
-<meta name="robots" content="noindex">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 <link rel="alternate" hreflang="zh-Hans" href="{alt_zh}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
