@@ -18,7 +18,7 @@ I = {
     "ceramics": img("e3cd409c7bfa4a09acf4ace0c7afcce8~mv2.jpg"),
     "forest": img("749a3fd7fab94995841371fc9b13bdf4~mv2.jpg"),
 }
-EMAIL = "admin@aquaartstudio.com"
+EMAIL = "office@aquaartstudio.com"
 AACA_URL = "https://australian-asian-cultural-association.github.io/AACA-Website/"
 PAGES = ["index", "about", "programs", "partners", "aaca"]
 
